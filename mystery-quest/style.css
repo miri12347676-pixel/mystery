@@ -1,2 +1,436 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark;--bg:#101a1c;--panel:#1a292a;--line:#3a4a46;--gold:#d3bd86;--text:#efede3;--muted:#aab5aa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#283a36 0,#111c1d 55%,#0c1517 100%);color:var(--text);font-family:Manrope,sans-serif;font-size:14px;min-height:100vh}[v-cloak]{display:none}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1300px;margin:auto;padding:0 6%}.topline,footer{display:flex;justify-content:space-between;gap:20px;color:#aeb6a6;font-size:9px;font-weight:700;letter-spacing:.18em}.topline{padding:29px 0;border-bottom:1px solid var(--line)}.topline span:first-child{color:var(--gold)}footer{padding:25px 0;border-top:1px solid var(--line)}.intro{text-align:center;max-width:650px;margin:auto;padding:64px 0 76px}.eyebrow,.section-label{font-size:10px;letter-spacing:.17em;font-weight:700;color:var(--gold)}.orbit{border:1px solid #71846c;border-radius:50%;width:100px;height:100px;margin:35px auto 26px;display:grid;place-items:center;position:relative;color:var(--gold);font-size:38px}.orbit:before,.orbit:after{content:'';position:absolute;border:1px solid #526554;border-radius:50%;width:120px;height:56px;transform:rotate(-35deg)}.orbit:after{transform:rotate(35deg)}h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}h1{font-size:clamp(48px,7vw,80px);line-height:.98;margin:22px 0}h1 em{color:var(--gold);font-weight:500}.intro>p{line-height:1.9;color:var(--muted);max-width:510px;margin:0 auto 28px}.primary{border:0;background:var(--gold);color:#172220;padding:17px 21px;font-weight:700;min-width:192px;text-align:left}.primary span{float:right}.primary:hover{background:#ead59d}.intro-foot{margin-top:45px;color:#87988a;letter-spacing:.17em;font-size:9px}.game{padding:58px 0 75px}.game-heading{display:flex;align-items:end;justify-content:space-between;gap:20px}.game-heading h1{font-size:clamp(43px,5vw,65px);margin:15px 0}.progress{font-size:9px;letter-spacing:.15em;color:var(--muted);white-space:nowrap}.progress strong{display:block;color:var(--gold);font-family:Georgia,serif;font-size:25px;letter-spacing:0;margin-top:7px}.lead{color:var(--muted);line-height:1.8;margin:0 0 42px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:34px}.section-label{display:flex;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line);color:#a7b5a6}.section-label span:last-child{color:#718276}.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.object-card{min-height:160px;background:#1a2929;border:1px solid #344440;color:var(--text);padding:16px;text-align:left;display:flex;flex-direction:column;position:relative}.object-card:hover,.object-card.active{border-color:var(--gold);background:#263530}.object-icon{font-family:Georgia,serif;color:var(--gold);font-size:34px;margin-bottom:auto}.object-number{position:absolute;right:15px;top:16px;color:#718276;font-size:10px}.object-card strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600}.object-card small{color:#9eae9f;font-size:9px;letter-spacing:.1em;margin-top:8px}.detail{background:#1a2929;border:1px solid #344440;padding:22px;min-height:360px}.detail-content{padding-top:25px}.detail-icon{font-size:31px;color:var(--gold);margin-bottom:16px}.detail h2{font-size:36px;margin:8px 0}.detail p{line-height:1.75;color:var(--muted)}.empty{text-align:center;color:#91a093;padding:80px 0}.empty span{font-size:35px;color:var(--gold)}.puzzle{border-top:1px solid var(--line);margin-top:23px;padding-top:20px}.puzzle-title{color:var(--gold);font-weight:700}.answer{display:flex;margin-top:16px}.answer input{min-width:0;width:100%;background:#101d1d;border:1px solid #506157;color:var(--text);padding:13px;outline:none}.answer input:focus{border-color:var(--gold)}.answer button{border:0;background:var(--gold);color:#15211e;width:50px;font-size:20px}.detail .hint{font-size:12px;color:#91a093}.detail .error{color:#e6a39a;font-size:12px}.success{color:#c9dba9;line-height:1.6;font-size:13px}.finish .success{margin-bottom:25px;letter-spacing:.12em;font-size:10px}.door-action{margin-top:25px}@media(max-width:750px){.layout{grid-template-columns:1fr}.game{padding-top:40px}.detail{min-height:260px}.objects{grid-template-columns:repeat(2,1fr)}.topline,footer{font-size:8px}.intro{padding:55px 0}.section-label{font-size:9px}}@media(max-width:400px){.topline span:last-child,footer span:last-child{display:none}.object-card{min-height:140px}}
+Развернул CSS в читаемый вид и сгруппировал стили по блокам. Классы, цвета и адаптивность оставил прежними — HTML и Vue менять не нужно.
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --bg: #101a1c;
+  --panel: #1a292a;
+  --line: #3a4a46;
+  --gold: #d3bd86;
+  --text: #efede3;
+  --muted: #aab5aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% 15%,
+    #283a36 0,
+    #111c1d 55%,
+    #0c1517 100%
+  );
+  color: var(--text);
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+}
+
+[v-cloak] {
+  display: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+h1 {
+  margin: 22px 0;
+  font-size: clamp(48px, 7vw, 80px);
+  line-height: 0.98;
+}
+
+h1 em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Общая рамка страницы */
+
+.shell {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 6%;
+}
+
+.topline,
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #aeb6a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.topline {
+  padding: 29px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.topline span:first-child {
+  color: var(--gold);
+}
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+}
+
+.eyebrow,
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.primary {
+  min-width: 192px;
+  padding: 17px 21px;
+  border: 0;
+  background: var(--gold);
+  color: #172220;
+  font-weight: 700;
+  text-align: left;
+}
+
+.primary span {
+  float: right;
+}
+
+.primary:hover {
+  background: #ead59d;
+}
+
+/* Вступительный экран */
+
+.intro {
+  max-width: 650px;
+  margin: auto;
+  padding: 64px 0 76px;
+  text-align: center;
+}
+
+.intro > p {
+  max-width: 510px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.intro-foot {
+  margin-top: 45px;
+  color: #87988a;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  margin: 35px auto 26px;
+  border: 1px solid #71846c;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 38px;
+}
+
+.orbit::before,
+.orbit::after {
+  position: absolute;
+  width: 120px;
+  height: 56px;
+  border: 1px solid #526554;
+  border-radius: 50%;
+  content: "";
+}
+
+.orbit::before {
+  transform: rotate(-35deg);
+}
+
+.orbit::after {
+  transform: rotate(35deg);
+}
+
+/* Игровой экран и карточки */
+
+.game {
+  padding: 58px 0 75px;
+}
+
+.game-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.game-heading h1 {
+  margin: 15px 0;
+  font-size: clamp(43px, 5vw, 65px);
+}
+
+.progress {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.progress strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.lead {
+  margin: 0 0 42px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 34px;
+}
+
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  color: #a7b5a6;
+}
+
+.section-label span:last-child {
+  color: #718276;
+}
+
+.objects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.object-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  padding: 16px;
+  border: 1px solid #344440;
+  background: #1a2929;
+  color: var(--text);
+  text-align: left;
+}
+
+.object-card:hover,
+.object-card.active {
+  border-color: var(--gold);
+  background: #263530;
+}
+
+.object-icon {
+  margin-bottom: auto;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+.object-number {
+  position: absolute;
+  top: 16px;
+  right: 15px;
+  color: #718276;
+  font-size: 10px;
+}
+
+.object-card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.object-card small {
+  margin-top: 8px;
+  color: #9eae9f;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+/* Описание предмета и форма ответа */
+
+.detail {
+  min-height: 360px;
+  padding: 22px;
+  border: 1px solid #344440;
+  background: #1a2929;
+}
+
+.detail-content {
+  padding-top: 25px;
+}
+
+.detail-icon {
+  margin-bottom: 16px;
+  color: var(--gold);
+  font-size: 31px;
+}
+
+.detail h2 {
+  margin: 8px 0;
+  font-size: 36px;
+}
+
+.detail p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.empty {
+  padding: 80px 0;
+  color: #91a093;
+  text-align: center;
+}
+
+.empty span {
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.puzzle {
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.puzzle-title {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.answer {
+  display: flex;
+  margin-top: 16px;
+}
+
+.answer input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #506157;
+  outline: none;
+  background: #101d1d;
+  color: var(--text);
+}
+
+.answer input:focus {
+  border-color: var(--gold);
+}
+
+.answer button {
+  width: 50px;
+  border: 0;
+  background: var(--gold);
+  color: #15211e;
+  font-size: 20px;
+}
+
+.detail .hint {
+  color: #91a093;
+  font-size: 12px;
+}
+
+.detail .error {
+  color: #e6a39a;
+  font-size: 12px;
+}
+
+.success {
+  color: #c9dba9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.finish .success {
+  margin-bottom: 25px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.door-action {
+  margin-top: 25px;
+}
+
+/* Узкие экраны */
+
+@media (max-width: 750px) {
+  .topline,
+  footer {
+    font-size: 8px;
+  }
+
+  .intro {
+    padding: 55px 0;
+  }
+
+  .game {
+    padding-top: 40px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .section-label {
+    font-size: 9px;
+  }
+
+  .objects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 400px) {
+  .topline span:last-child,
+  footer span:last-child {
+    display: none;
+  }
+
+  .object-card {
+    min-height: 140px;
+  }
+}
+```
